@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รักนะไอควาย</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      color: #fff;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+    }
+
+    #surpriseButton {
+      background: #ff3366;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 18px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 10px 30px rgba(255, 51, 102, 0.35);
+    }
+
+    #surpriseButton:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    #surpriseArea {
+      margin-top: 30px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.4s ease, max-height 0.4s ease;
+    }
+
+    #surpriseArea.show {
+      opacity: 1;
+      max-height: 1000px;
+    }
+
+    #surpriseImage {
+      width: 320px;
+      max-width: 100%;
+      border-radius: 20px;
+      border: 3px solid #ff3366;
+      margin-bottom: 18px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #loveText {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="surpriseButton">กดสิ</button>
+
+    <div id="surpriseArea">
+      <img id="surpriseImage" src="love.jpg" alt="love.jpg" />
+      <div id="loveText">รักนะไอควาย</div>
+    </div>
+  </div>
+
+  <script>
+    const button = document.getElementById('surpriseButton');
+    const surpriseArea = document.getElementById('surpriseArea');
+
+    button.addEventListener('click', () => {
+      if (!surpriseArea.classList.contains('show')) {
+        surpriseArea.classList.add('show');
+        button.textContent = 'ดูสิ นี่แหละ!';
+      }
+    });
+  </script>
+</body>
+</html>
